@@ -1,0 +1,61 @@
+{
+  "_comment": "FranchiseDividendDistributor — Datum de inicialización",
+  "_ciclo": "BatchOpen → RecordPerformance → ClosePeriod → ClaimDividend → OpenNewPeriod",
+
+  "constructor": 0,
+  "fields": [
+
+    { "_field": "fddSystemId — mismo que FranchiseToken",
+      "bytes": "4255524745522d4b494e472d4c4154414d2d303031" },
+
+    { "_field": "fddCurrentBatch — primer batch, estado Open, todo en 0",
+      "constructor": 0,
+      "fields": [
+        { "_field": "dbBatchId — 202603 = Marzo 2026",
+          "int": 202603 },
+        { "_field": "dbPeriodStartMs — 2026-03-01 00:00 UTC",
+          "int": 1741900000000 },
+        { "_field": "dbPeriodEndMs — se completa al hacer ClosePeriod",
+          "int": 0 },
+        { "_field": "dbTotalSalesUsdCents — ventas USD x100, empieza en 0",
+          "int": 0 },
+        { "_field": "dbCostOfGoodsSoldPct — 50% COGS (5000 = 50%)",
+          "int": 5000 },
+        { "_field": "dbArsUsdCents — se llena al cerrar con Pyth",
+          "int": 0 },
+        { "_field": "dbGrossSavingsCents",
+          "int": 0 },
+        { "_field": "dbNetSavingsCents",
+          "int": 0 },
+        { "_field": "dbDivPerTokenCents",
+          "int": 0 },
+        { "_field": "dbTotalTokenSupply — supply al momento del cierre",
+          "int": 1000000 },
+        { "_field": "dbPythValidated — false hasta que se llame ClosePeriod",
+          "constructor": 1, "fields": [] },
+        { "_field": "dbStatus = BatchOpen",
+          "constructor": 0, "fields": [] },
+        { "_field": "dbClaimedCount",
+          "int": 0 }
+      ]
+    },
+
+    { "_field": "fddHistoryCount — primer batch, 0 históricos",
+      "int": 0 },
+
+    { "_field": "fddTotalDistributed — acumulado en centavos ARS",
+      "int": 0 },
+
+    { "_field": "fddOwner",
+      "bytes": "OWNER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fddOracleRelayer",
+      "bytes": "RELAYER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fddFeeRecipient — destino del 10% de fee (puede ser el owner)",
+      "bytes": "FEE_RECIPIENT_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fddMinClaimCents — mínimo para hacer claim: $10 ARS (anti-dust)",
+      "int": 1000 }
+  ]
+}

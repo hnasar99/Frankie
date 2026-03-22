@@ -1,0 +1,98 @@
+{
+  "_comment": "FranchiseChain — Redeemers JSON completos",
+  "_nota": "Estos son los mismos que SolarChain, pero con valores adaptados a franquicias"
+}
+
+# === r01_issue_tokens.json ===
+# FranchiseToken — IssueTokens (MISMO que SolarChain, solo cambiar valores)
+{
+  "constructor": 0,
+  "fields": [
+    { "_field": "irAmount — tokens a emitir para este inversor",
+      "int": 50000 },
+    { "_field": "irRecipient — PubKeyHash del inversor",
+      "bytes": "INVERSOR_1_PUBKEY_HASH_HEX" }
+  ]
+}
+
+# === r02_update_pyth_prices.json ===
+# FranchiseToken — UpdatePythPrices
+{
+  "constructor": 3,
+  "fields": [
+    { "_field": "uppArsUsd — tipo de cambio ARS/USD x100. Ej: 2250 = $22.50",
+      "int": 2250 },
+    { "_field": "uppTimestamp — timestamp POSIX ms del dato Pyth",
+      "int": 1742001234567 }
+  ]
+}
+
+# === r03_record_performance.json ===
+# FranchiseToken — UpdatePerformance (ADAPTADO: POS data de ventas)
+{
+  "constructor": 2,
+  "fields": [
+    { "_field": "upSalesUsdCents — ventas por franquicia USD x100. Ej: 15000000 = $150,000",
+      "int": 15_000_000 },
+    { "_field": "upCogsPercent — COGS %. Ej: 5000 = 50%",
+      "int": 5000 },
+    { "_field": "upTimestamp — timestamp POSIX ms del POS",
+      "int": 1742001234567 }
+  ]
+}
+
+# === r04_close_period.json ===
+# FranchiseDividendDistributor — ClosePeriod
+# (Similar a SolarChain pero con feeds de franquicias)
+{
+  "constructor": 1,
+  "fields": [
+    { "_field": "cpArsUsdRate — tipo de cambio al cierre (x100)",
+      "int": 2380 },
+    { "_field": "cpPythTimestamp — timestamp Pyth (< 2 min antes)",
+      "int": 1742592000000 }
+  ]
+}
+
+# === r05_claim_dividend.json ===
+# FranchiseDividendDistributor — ClaimDividend (IGUAL a SolarChain)
+{
+  "constructor": 2,
+  "fields": [
+    { "_field": "cdHolder — PubKeyHash del inversor que cobra",
+      "bytes": "INVERSOR_1_PUBKEY_HASH_HEX" },
+    { "_field": "cdTokenAmount — tokens que tiene el inversor",
+      "int": 50000 },
+    { "_field": "cdBatchId — debe coincidir con el batch activo",
+      "int": 202603 }
+  ]
+}
+
+# === r06_place_sell_order.json ===
+# FranchiseSecondaryMarket — PlaceSellOrder (IGUAL a SolarChain)
+{
+  "constructor": 0,
+  "fields": [
+    { "_field": "La orden completa como TokenOrder",
+      "constructor": 0,
+      "fields": [
+        { "_field": "toOrderId — ID único (timestamp-based)",
+          "int": 1742001000 },
+        { "_field": "toSeller — PubKeyHash del inversor que vende",
+          "bytes": "INVERSOR_2_PUBKEY_HASH_HEX" },
+        { "_field": "toTokenAmount — cuántos tokens vende",
+          "int": 25000 },
+        { "_field": "toPricePerTokenCents — $5200 ARS x100 = 520000 (+4% sobre oracle $5000)",
+          "int": 520000 },
+        { "_field": "toCreatedMs — timestamp de creación",
+          "int": 1742001000000 },
+        { "_field": "toExpiresMs — expira en 7 días",
+          "int": 1742605800000 },
+        { "_field": "toStatus = OrderActive",
+          "constructor": 0, "fields": [] },
+        { "_field": "toMinBuyAmount — mínimo de compra: 1000 tokens",
+          "int": 1000 }
+      ]
+    }
+  ]
+}

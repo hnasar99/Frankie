@@ -1,0 +1,38 @@
+{
+  "_comment": "FranchiseSecondaryMarket — Datum de inicialización",
+  "_antimanipulacion": "Precio de órdenes no puede desviarse >50% del oracle. Fee 2% protocolo.",
+
+  "constructor": 0,
+  "fields": [
+
+    { "_field": "fmdSystemId",
+      "bytes": "4255524745522d4b494e472d4c4154414d2d303031" },
+
+    { "_field": "fmdOrders — lista vacía al inicio",
+      "list": [] },
+
+    { "_field": "fmdOraclePriceCents — precio inicial token: $5,000 ARS x100",
+      "int": 500_000 },
+
+    { "_field": "fmdOracleUpdateMs — timestamp deploy",
+      "int": 1742000000000 },
+
+    { "_field": "fmdTotalVolumeCents — volumen acumulado (empieza en 0)",
+      "int": 0 },
+
+    { "_field": "fmdTotalTrades",
+      "int": 0 },
+
+    { "_field": "fmdOwner — recibe el 2% de fee",
+      "bytes": "OWNER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fmdFeeRelayer — actualiza precio oracle del mercado",
+      "bytes": "RELAYER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fmdMaxOrdersActive — máximo 50 órdenes abiertas simultáneas",
+      "int": 50 },
+
+    { "_field": "fmdIsActive — mercado activo",
+      "constructor": 0, "fields": [] }
+  ]
+}

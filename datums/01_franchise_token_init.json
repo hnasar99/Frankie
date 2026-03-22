@@ -1,0 +1,64 @@
+{
+  "_comment": "FranchiseToken — Datum de inicialización",
+  "_sistema": "Burger King LATAM — 10 franquicias tokenizadas",
+  "_buildathon": "Cardano + Pyth Network, Buenos Aires Marzo 2026",
+
+  "constructor": 0,
+  "fields": [
+
+    { "_field": "fdSystemId",
+      "bytes": "4255524745522d4b494e472d4c4154414d2d303031" },
+
+    { "_field": "fdFranchiseName",
+      "bytes": "4275726765722046696e2f4c41544146" },
+
+    { "_field": "fdCountries",
+      "bytes": "41522c42522c4d582c434f" },
+
+    { "_field": "fdTotalFranchiseCount — 50 franquicias existentes",
+      "int": 50 },
+
+    { "_field": "fdTokenizedFranchises — 10 nuevas a financiar",
+      "int": 10 },
+
+    { "_field": "fdAverageRevenueUsdMo — $150,000 USD/mes x100 (centavos)",
+      "int": 15_000_000 },
+
+    { "_field": "fdTotalTokenSupply — empieza en 0, se va emitiendo",
+      "int": 0 },
+
+    { "_field": "fdTokensReserved — 0 inicialmente",
+      "int": 0 },
+
+    { "_field": "fdEquityRepresentation — 40% equity para holders",
+      "int": 40 },
+
+    { "_field": "fdLastSalesUsdCents — empieza en valor inicial",
+      "int": 15_000_000 },
+
+    { "_field": "fdCostOfGoodsSoldPct — 50% COGS (5000 = 50%)",
+      "int": 5000 },
+
+    { "_field": "fdPriceArsUsdCents — $22.50 ARS/USD x100",
+      "int": 2250 },
+
+    { "_field": "fdLastSalesUpdateMs — timestamp de deploy",
+      "int": 1742000000000 },
+
+    { "_field": "fdLastPythUpdateMs — timestamp de deploy",
+      "int": 1742000000000 },
+
+    { "_field": "fdLastDividendMs — timestamp de deploy",
+      "int": 1742000000000 },
+
+    { "_field": "fdOwner — reemplazar con tu PubKeyHash real (franquiciador)",
+      "bytes": "OWNER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fdOracleRelayer — reemplazar con PubKeyHash del relay",
+      "bytes": "RELAYER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fdPaused — false, contrato activo",
+      "constructor": 1,
+      "fields": [] }
+  ]
+}

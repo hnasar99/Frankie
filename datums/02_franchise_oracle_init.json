@@ -1,0 +1,92 @@
+{
+  "_comment": "FranchiseOracle — Datum de inicialización con feeds Pyth para franquicias",
+  "_nota": "Los feeds se actualizarán automáticamente por el oracle relay",
+
+  "constructor": 0,
+  "fields": [
+
+    { "_field": "fodFeedArsUsd — ARS/USD inicial: $22.50 (se actualiza con Pyth)",
+      "constructor": 0,
+      "fields": [
+        { "_field": "ffsId = FeedArsUsd",
+          "constructor": 0, "fields": [] },
+        { "_field": "ffsPriceCents — $22.50 x100 = 2250",
+          "int": 2250 },
+        { "_field": "ffsConfidencePPM — 0.08% = 800 PPM",
+          "int": 800 },
+        { "_field": "ffsPublishTimeMs — timestamp inicial",
+          "int": 1742000000000 },
+        { "_field": "ffsOnChainTimeMs",
+          "int": 1742000000000 },
+        { "_field": "ffsExponent — Pyth usa -2 para ARS/USD",
+          "int": -2 }
+      ]
+    },
+
+    { "_field": "fodFeedAverageSalesPerFranchise — Ventas inicial: $150,000 USD/mes",
+      "constructor": 0,
+      "fields": [
+        { "_field": "ffsId = FeedAverageSalesPerFranchise",
+          "constructor": 1, "fields": [] },
+        { "_field": "ffsPriceCents — $150,000 x100 = 15,000,000 centavos",
+          "int": 15_000_000 },
+        { "_field": "ffsConfidencePPM — 0.5% = 5000 PPM",
+          "int": 5000 },
+        { "_field": "ffsPublishTimeMs",
+          "int": 1742000000000 },
+        { "_field": "ffsOnChainTimeMs",
+          "int": 1742000000000 },
+        { "_field": "ffsExponent",
+          "int": -2 }
+      ]
+    },
+
+    { "_field": "fodFeedCommodityPrice — Precio commodities inicial: $5/unidad",
+      "constructor": 0,
+      "fields": [
+        { "_field": "ffsId = FeedCommodityPrice",
+          "constructor": 2, "fields": [] },
+        { "_field": "ffsPriceCents — $5 x100 = 500 centavos",
+          "int": 500 },
+        { "_field": "ffsConfidencePPM — 1% = 10000 PPM",
+          "int": 10000 },
+        { "_field": "ffsPublishTimeMs",
+          "int": 1742000000000 },
+        { "_field": "ffsOnChainTimeMs",
+          "int": 1742000000000 },
+        { "_field": "ffsExponent",
+          "int": -2 }
+      ]
+    },
+
+    { "_field": "fodFeedCustomerSatisfaction — NPS inicial: 85%",
+      "constructor": 0,
+      "fields": [
+        { "_field": "ffsId = FeedCustomerSatisfaction",
+          "constructor": 3, "fields": [] },
+        { "_field": "ffsPriceCents — 85% = 8500 centavos",
+          "int": 8500 },
+        { "_field": "ffsConfidencePPM — 2% = 20000 PPM",
+          "int": 20000 },
+        { "_field": "ffsPublishTimeMs",
+          "int": 1742000000000 },
+        { "_field": "ffsOnChainTimeMs",
+          "int": 1742000000000 },
+        { "_field": "ffsExponent",
+          "int": -2 }
+      ]
+    },
+
+    { "_field": "fodAuthorizedRelayer — PubKeyHash del oracle relay",
+      "bytes": "RELAYER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fodOwner",
+      "bytes": "OWNER_PUBKEY_HASH_HEX_AQUI" },
+
+    { "_field": "fodUpdateCount — empieza en 0",
+      "int": 0 },
+
+    { "_field": "fodIsPaused — false",
+      "constructor": 1, "fields": [] }
+  ]
+}
